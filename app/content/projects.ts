@@ -38,7 +38,7 @@ export const projects: Project[] = [
    question:"Which implementation does a build note actually describe?",
    walkthrough:"Start with the revival plan and the dated project notes, not an old screenshot. The repository distinguishes historical operator files from the engineering lab it now documents.",
    source:git+"PabloDeLaCruz1/clanker-site",evidence:git+"PabloDeLaCruz1/clanker-site/blob/ad596c9d6468270e4e5fece40cf34b1045c3691f/README.md",
-   demo:{label:"Read journal",url:"https://clanker-site.vercel.app"}},
+   demo:{label:"Read journal",url:"https://clanker-site.vercel.app/build-log"}},
   {id:"notebook",name:"AI Engineering Notebook",medium:"AI prototypes",status:"Documented prototype",
    summary:"Worked studies in retrieval, support triage and evaluation. Start with a small assistant that can cite a passage or decline to answer.",
    question:"What if the source does not support the answer?",
