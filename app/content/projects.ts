@@ -10,6 +10,7 @@ export type Project = {
   | { source?: never; evidence?: never; demo: ProjectLink }
 );
 const git = "https://github.com/";
+const growthLab = git+"pablodcruz/data-analytics-plugin-learning-lab/blob/9077403d7f3bef3b8f1172031d7e377a16a62248/";
 export const projects: Project[] = [
   {id:"reader",name:"Better ePub",medium:"Reading tools",status:"Published reader",
    summary:"A bookshelf that stays in your browser. Import an EPUB, annotate a passage, and pick up where you left off.",
@@ -24,10 +25,11 @@ export const projects: Project[] = [
    source:git+"pablodcruz/html-in-canvas-lab",evidence:git+"pablodcruz/html-in-canvas-lab/blob/5b78733254f136435887390e57cdad32e2435dcc/README.md",
    demo:{label:"Open experiments",url:"https://pablodcruz.github.io/html-in-canvas-lab/"}},
   {id:"analytics",name:"Data Analytics Learning Lab",medium:"Data & evidence",status:"Source-based lab",
-   summary:"A small, synthetic growth dataset you can follow from CSV through SQL to a written report.",
-   question:"Can you trace a reported number back to its inputs?",
-   walkthrough:"Pick a week, inspect the channel rows and compare their total with the SQL output. The rebuild script regenerates the worked example from the fixture; the numbers are not customer results.",
-   source:git+"pablodcruz/data-analytics-plugin-learning-lab",evidence:git+"pablodcruz/data-analytics-plugin-learning-lab/blob/9077403d7f3bef3b8f1172031d7e377a16a62248/analysis.sql"},
+   summary:"Signups grew every week. Did the activation rate rise too? Compare April 27 with May 25.",
+   question:"Why not average the four channel rates?",
+   walkthrough:"Add up the activated users, then divide by all signups that week. Averaging the four rates would give a small channel as much weight as a large one. The lab uses synthetic data.",
+   source:git+"pablodcruz/data-analytics-plugin-learning-lab",evidence:growthLab+"analysis.sql",
+   demo:{label:"Inspect CSV",url:growthLab+"sample-product-growth.csv"}},
   {id:"engineering",name:"Data Engineering Workbench",medium:"Teaching tools",status:"Source-based lab",
    summary:"Spark, Kafka and Airflow practice alongside worked examples and a browser-based study app.",
    question:"What should a learner do after a wrong answer?",

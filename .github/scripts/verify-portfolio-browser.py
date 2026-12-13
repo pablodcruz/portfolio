@@ -72,9 +72,24 @@ def smoke(browser, url, width, scripts_enabled):
     expect(details).to_have_attribute('open', '')
     page.keyboard.press('Space')
     expect(details).not_to_have_attribute('open', '')
+    # The Data lab is a local lesson, including in the no-JavaScript export.
+    page.get_by_role('link', name='Try data lab').click()
+    lesson = page.locator('#analytics fieldset')
+    expect(lesson.get_by_role('radio')).to_have_count(8)
+    expect(lesson.get_by_role('table')).to_have_count(1)
+    expect(lesson.get_by_role('table', name='Week of May 25, 2026')).to_be_visible()
+    expect(lesson.locator('p:visible')).to_contain_text('857 ÷ 1,490 = 57.52%')
+    lesson.locator('input:checked').focus()
+    for _ in range(4):
+        page.keyboard.press('ArrowLeft')
+    expect(lesson.get_by_role('table', name='Week of Apr 27, 2026')).to_be_visible()
+    expect(lesson.locator('p:visible')).to_contain_text('764 ÷ 1,219 = 62.67%')
+    lesson.locator('label').first.click()
+    expect(lesson.locator('p:visible')).to_contain_text('661 ÷ 1,080 = 61.20%')
+    assert page.evaluate('document.documentElement.scrollWidth') == width
     assert not (external or bad_responses or errors), (external, bad_responses, errors)
     page.close()
-    print(f'PASS {width}px (JS={scripts_enabled}): art, seven projects, Work Log, keyboard, no overflow')
+    print(f'PASS {width}px (JS={scripts_enabled}): art, seven projects, Work Log, data lesson, keyboard, no overflow')
 
 
 def main(out):

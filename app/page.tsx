@@ -1,6 +1,7 @@
 import { projects, type Project } from "./content/projects";
 import { ArtPlate } from "./components/ArtPlate";
 import { Header, Footer } from "./components/SiteFurniture";
+import { ActivationLesson } from "./components/ActivationLesson";
 import { Study } from "./components/Study";
 
 function ProjectEntry({ project, number }: { project: Project; number: number }) {
@@ -21,6 +22,7 @@ function ProjectEntry({ project, number }: { project: Project; number: number })
         {demo && <a href={demo.url}>{demo.label}</a>}
         {source && <a href={source} aria-label={name + " repository"}>Repository</a>}
       </div>
+      {id === "analytics" && <ActivationLesson/>}
       <details>
         <summary>{question}</summary>
         <div className="answer">
@@ -48,7 +50,7 @@ export default function Home() {
             <div className="plate">
               <ArtPlate/>
               <nav aria-label="Jump to a study">
-                <a href="#analytics">Data lab</a>
+                <a href="#analytics">Try data lab</a>
                 <a href="#canvas">Canvas</a>
                 <a href="#reader">Reader</a>
               </nav>

@@ -133,6 +133,7 @@ h1 { margin-block: .28em; font-size: clamp(3rem, 7.4vw, 6.2rem); line-height: .9
 .status { color: var(--soft); font-size: .85rem; }
 .entrylinks a, .foot a, .steps a, .answer a { padding-block: .5rem; margin-block: -.5rem; }
 details { grid-column: 2; margin-top: 1rem; }
+#analytics details { grid-column: 1 / -1; }
 summary {
   display: flex;
   align-items: baseline;
@@ -193,6 +194,15 @@ details[open] summary::before { content: "−"; }
   .cover svg { width: 46%; max-width: 12rem; }
   .entrylinks { margin-block: 1.25rem .4rem; }
   details { grid-column: 1; }
+
+  /* Keep the interactive example within reach of the Data lab jump. */
+  #analytics { grid-template-columns: min(22%, 5rem) 1fr; grid-template-rows: auto auto; }
+  #analytics .cover { grid-row: 1 / 3; aspect-ratio: 1; margin: 0; align-self: center; }
+  #analytics .cover svg { width: 80%; margin-top: .5rem; }
+  #analytics .description { display: contents; }
+  #analytics .description p, #analytics .entrylinks { grid-column: 1 / -1; }
+  #analytics .description p { margin-top: .9rem; }
+  #analytics h3 { margin: .25rem 0 0; }
 }
 
 @media (max-width: 540px) {
